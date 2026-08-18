@@ -1,0 +1,121 @@
+body {
+  background-color: #1e1e2f;
+  color: white;
+  font-family: Arial, sans-serif;
+  text-align: center;
+  margin: 0;
+  padding: 40px 20px;
+}
+
+h1 {
+  font-size: 2rem;
+  margin-bottom: 30px;
+}
+
+/* Arena holds both hands facing each other */
+.arena {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 40px;
+  margin-bottom: 20px;
+}
+
+.label {
+  font-size: 1rem;
+  color: #aaa;
+  margin-bottom: 10px;
+}
+
+.vs {
+  font-size: 1.5rem;
+  font-weight: bold;
+  color: #f9c74f;
+}
+
+/* Each hand is a big emoji in a circle */
+.hand {
+  font-size: 4rem;
+  width: 140px;
+  height: 140px;
+  line-height: 140px;
+  background-color: #2c2c44;
+  border-radius: 50%;
+  display: inline-block;
+}
+
+/* Shaking animation played while "throwing" */
+@keyframes shake {
+  0%, 100% { transform: rotate(0deg); }
+  25% { transform: rotate(-15deg); }
+  75% { transform: rotate(15deg); }
+}
+.hand.shake {
+  animation: shake 0.25s ease-in-out infinite;
+}
+
+/* Little pop when the result reveals */
+@keyframes pop {
+  0% { transform: scale(0.7); }
+  100% { transform: scale(1); }
+}
+.hand.reveal {
+  animation: pop 0.3s ease-out;
+}
+
+#message {
+  font-size: 1.3rem;
+  font-weight: bold;
+  min-height: 2rem;
+  margin-bottom: 20px;
+}
+
+.buttons button {
+  font-size: 2rem;
+  padding: 10px 20px;
+  margin: 0 8px;
+  border: none;
+  border-radius: 10px;
+  cursor: pointer;
+  transition: transform 0.15s ease;
+}
+
+/* Each button gets its own color so the emoji stands out clearly */
+#rock {
+  background-color: #f94144;
+}
+#paper {
+  background-color: #2196f3;
+}
+#scissors {
+  background-color: #43aa8b;
+}
+
+.buttons button:hover {
+  transform: scale(1.1);
+}
+.buttons button:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+  transform: none;
+}
+
+#scores {
+  font-size: 1.2rem;
+  margin-top: 20px;
+}
+#player-score { color: #90be6d; }
+#computer-score { color: #f94144; }
+
+#reset {
+  margin-top: 15px;
+  padding: 8px 18px;
+  background-color: #43436a;
+  color: white;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+}
+#reset:hover {
+  opacity: 0.85;
+}
